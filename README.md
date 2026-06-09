@@ -4,7 +4,7 @@ A simple browser-based countdown timer application built with React, TypeScript,
 
 [Live Demo →](https://logwithjo.github.io/Countdown-Timer)
 
-![App screenshot](./preview.png)
+![App screenshot](./preview.svg)
 
 ![React](https://img.shields.io/badge/React-19.2-blue)
 ![HTML](https://img.shields.io/badge/HTML-5-orange)
