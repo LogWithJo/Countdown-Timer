@@ -1,17 +1,16 @@
 import { FaArrowAltCircleLeft } from "react-icons/fa";
 import { cn } from "@/lib/utils";
+import { GetAppDetails } from "../Context/AppContext";
 import { Button } from "../ui/button";
 import ActionButtons from "./ActionButtons";
 import Timer from "./Timer";
-import { useState } from "react";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function TimerPage({ appear, setAppear, info }: { appear: boolean; setAppear: any, info: any, setInfo: any }) {
-	const [start, setStart] = useState(false)
+function TimerPage() {
+	const { appear, setAppear, info } = GetAppDetails();
 	return (
 		<div
 			className={cn(
-				"w-full flex-col h-[92vh] gap-7 flex justify-center items-center",
+				"w-full flex-col h-[95vh] gap-7 flex justify-center items-center",
 				appear ? "" : "hidden",
 			)}
 		>
@@ -26,8 +25,8 @@ function TimerPage({ appear, setAppear, info }: { appear: boolean; setAppear: an
 				</Button>
 				<div className="">{info.title || "Task"}</div>
 			</div>
-			<Timer info={info} start={start}/>
-			<ActionButtons setStart={setStart} />
+			<Timer />
+			<ActionButtons />
 		</div>
 	);
 }

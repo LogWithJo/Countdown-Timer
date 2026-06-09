@@ -1,12 +1,11 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /** biome-ignore-all lint/correctness/useExhaustiveDependencies: <explanation> */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { GetAppDetails } from "../Context/AppContext";
 
-function Timer({ number, setInfo }: { number: number | null; setInfo: any }) {
-	const [digits, setDigits] = useState(
-		new Array(6).fill(null).map(() => ({ number: 0, check: false })),
-	);
+function Timer() {
+	const { number, digits, setDigits, setNumber } = GetAppDetails();
+	const { setInfo } = GetAppDetails();
+
 	useEffect(() => {
 		if (number === null) return;
 		setDigits((prev) => {
@@ -14,11 +13,11 @@ function Timer({ number, setInfo }: { number: number | null; setInfo: any }) {
 
 			if (
 				index === -1 ||
-				((index === 1) &&
-					(digits[0].number === 0 ? number > 6 : number > 5)) ||
-				(index === 3 && (digits[2].number === 0 ? number > 6 : number > 5)) ||
-				(index === 4 && number > 4) ||
-				(index === 5 && number > 2)
+				(index === 1 && (digits[0].number === 0 ? number > 6 : number > 5)) ||
+				(index === 2 && (digits[0].number === 0 && digits[1].number === 0 ? number !== 0 : number === 0 )) ||
+				(index === 3 && (digits[0].number === 0 && digits[1].number === 0 && digits[2].number === 0 ? number > 7 : number > 5  )) ||
+				(index === 4 && (digits[0].number === 0 && digits[1].number === 0 && digits[2].number === 0 && digits[3].number === 0 ? number > 4 : number > 3)) ||
+				(index === 5 && (digits[4].number >= 4 ? number > 2 : number > 1))
 			) {
 				return prev;
 			}
@@ -31,11 +30,10 @@ function Timer({ number, setInfo }: { number: number | null; setInfo: any }) {
 			};
 			return updated;
 		});
+		setNumber(null);
 	}, [number]);
 
 	useEffect(() => {
-		if (number === null) return;
-
 		const hours: number = Number(
 			digits
 				.slice(4, 6)
@@ -57,12 +55,13 @@ function Timer({ number, setInfo }: { number: number | null; setInfo: any }) {
 				.reverse()
 				.join(""),
 		);
+		if (Number(hours) === 0 && Number(min) === 0 && Number(sec) === 0) return;
 		const MHours: number = hours * 60 * 60;
 		const MMins: number = min * 60;
-		const secs = MHours + MMins + sec
-		setInfo((prev: any) => ({
-			time: secs,
+		const secs = MHours + MMins + sec;
+		setInfo((prev) => ({
 			title: prev.title,
+			time: secs,
 		}));
 	}, [digits]);
 
