@@ -18,7 +18,7 @@ function SetTime() {
 	return (
 		<div
 			className={cn(
-				"w-full min-h-screen flex flex-col gap-6 sm:gap-8 justify-center items-center px-4 py-8",
+				"w-full flex flex-col h-[92vh] gap-6 sm:gap-8 justify-center items-center px-4 py-8",
 				appear ? "hidden" : "",
 			)}
 		>

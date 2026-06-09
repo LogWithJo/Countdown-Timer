@@ -16,14 +16,15 @@ function Actionbuttons() {
 					);
 					setNumber(null);
 				}}
-				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
+				className="cursor-pointer bg-black hover:text-black dark:hover:text-white hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
 				Clear
 			</Button>
 			<Button
 				onClick={() => {
-					if (Number(info.time) < 0) {
-						toast.error("Enter a Valid Period", { position: "top-center" });
+					if (Number(info.time) <= 0) {
+							toast.error("Enter a Valid Period", { position: "top-center" });
+							return
 					}
 					setAppear(true);
 					setStart(true);
@@ -36,7 +37,7 @@ function Actionbuttons() {
 							.map(() => ({ number: 0, check: false })),
 					);
 				}}
-				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
+				className="cursor-pointer bg-black hover:text-black dark:hover:text-white hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
 				Start
 			</Button>

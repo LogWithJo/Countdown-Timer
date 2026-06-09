@@ -14,7 +14,7 @@ function ActionButtons() {
 					setStart(false);
 					setLoad(false);
 				}}
-				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
+				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white hover:text-black dark:hover:text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
 				End
 			</Button>
@@ -23,7 +23,7 @@ function ActionButtons() {
 					setStart((prev: boolean) => !prev);
 					setCounter((prev) => !prev);
 				}}
-				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
+				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white hover:text-black dark:hover:text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
 				{counter === true ? "Resume" : counter === false ? "Pause" : ""}
 			</Button>
@@ -31,7 +31,7 @@ function ActionButtons() {
 				onClick={() => {
 					setReset(true);
 				}}
-				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
+				className="cursor-pointer hover:text-black dark:hover:text-white bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
 				Reset
 			</Button>

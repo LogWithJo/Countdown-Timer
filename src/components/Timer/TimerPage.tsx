@@ -10,7 +10,7 @@ function TimerPage() {
 	return (
 		<div
 			className={cn(
-				"w-full min-h-screen flex flex-col gap-6 sm:gap-8 justify-center items-center px-4 py-8",
+				"w-full flex h-[92vh] flex-col gap-6 sm:gap-8 justify-center items-center px-4 py-8",
 				appear ? "" : "hidden",
 			)}
 		>
