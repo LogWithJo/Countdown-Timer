@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 function Actionbuttons() {
 	const { setDigits, setNumber, setAppear, setStart, info, setInfo, setLoad, changeTime } = GetAppDetails();
 	return (
-		<div className="flex justify-center *:cursor-pointer items-center *:w-full *:bg-black dark:*:bg-white dark:*:text-black gap-2 *:hover:bg-white *:hover:text-black *:dark:hover:bg-black *:dark:hover:text-white">
+		<div className="w-full flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
 			<Button
 				onClick={() => {
 					setInfo({ title: "", time: 0 });
@@ -16,8 +16,9 @@ function Actionbuttons() {
 					);
 					setNumber(null);
 				}}
+				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
-				clear
+				Clear
 			</Button>
 			<Button
 				onClick={() => {
@@ -28,15 +29,16 @@ function Actionbuttons() {
 					setStart(true);
 					setNumber(null);
 					setLoad(true);
-					changeTime(true)
+					changeTime(true);
 					setDigits(
 						Array(6)
 							.fill(null)
 							.map(() => ({ number: 0, check: false })),
 					);
 				}}
+				className="cursor-pointer bg-black hover:bg-white dark:bg-white dark:hover:bg-black text-white dark:text-black font-semibold py-5 sm:py-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
 			>
-				set
+				Start
 			</Button>
 		</div>
 	);

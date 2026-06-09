@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { GetAppDetails } from "../Context/AppContext";
+import { playNotificationSound } from "@/lib/soundNotification";
 
 const storageName = "saveTime";
 function Timer() {
@@ -37,6 +38,7 @@ function Timer() {
 	}, [start]);
 	useEffect(() => {
 		if (secs === 0 && start) {
+			playNotificationSound();
 			toast.success("Finish", { position: "top-center" });
 			setNumber(null);
 			setAppear(false);
@@ -48,12 +50,17 @@ function Timer() {
 		setTime({ hours: hours, minutes: minutes, seconds: seconds });
 	}, [secs]);
 	return (
-		<div className="flex text-5xl md:text-8xl border rounded-2xl gap-2 p-5">
-			<div>{time.hours}h</div>
-			<div>:</div>
-			<div>{time.minutes}m</div>
-			<div>:</div>
-			<div>{time.seconds}s</div>
+		<div className="flex flex-col items-center justify-center gap-4 sm:gap-6 w-full px-4">
+			<div className="flex items-center justify-center gap-2 sm:gap-4 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold">
+				<div className="tabular-nums font-mono">{String(time.hours).padStart(2, "0")}</div>
+				<div className="opacity-70">:</div>
+				<div className="tabular-nums font-mono">{String(time.minutes).padStart(2, "0")}</div>
+				<div className="opacity-70">:</div>
+				<div className="tabular-nums font-mono">{String(time.seconds).padStart(2, "0")}</div>
+			</div>
+			<div className="text-xs sm:text-sm md:text-base text-muted-foreground font-medium tracking-wide">
+				HOURS : MINUTES : SECONDS
+			</div>
 		</div>
 	);
 }

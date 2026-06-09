@@ -10,29 +10,32 @@ import Timer from "./Timer";
 function SetTime() {
 	const { appear, setAppear, isLoading, setNumber } = GetAppDetails();
 	addEventListener("keydown", (e) => {
-		if (typeof Number(e.key) === "number") {
-			setNumber(Number(e.key))
+		const value = Number(e.key);
+		if (!Number.isNaN(value)) {
+			setNumber(value);
 		}
 	})
 	return (
 		<div
 			className={cn(
-				"w-full flex-col h-[95vh] gap-7 flex justify-center items-center",
+				"w-full min-h-screen flex flex-col gap-6 sm:gap-8 justify-center items-center px-4 py-8",
 				appear ? "hidden" : "",
 			)}
 		>
-			<div className="w-full flex justify-around">
-				<EventNameInput />
+			<div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4">
+				<div className="flex-1">
+					<EventNameInput />
+				</div>
 				<Button
 					onClick={() => {
 						setAppear(true);
 					}}
 					className={cn(
-						"cursor-pointer bg-black dark:bg-white dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-white",
+						"cursor-pointer bg-black dark:bg-white dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-white text-lg sm:text-xl py-5 sm:py-6 px-5 sm:px-8 rounded-lg transition-all duration-200",
 						isLoading ? "" : "hidden",
 					)}
 				>
-					<FaArrowAltCircleRight />
+					<FaArrowAltCircleRight className="text-xl" />
 				</Button>
 			</div>
 			<Timer />
